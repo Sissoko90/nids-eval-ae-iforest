@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/Sissoko90/nids-eval-ae-iforest/actions/workflows/ci.yml/badge.svg)](https://github.com/Sissoko90/nids-eval-ae-iforest/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25486921.svg)](https://doi.org/10.5281/zenodo.25486921)
 
 Code and results of the paper *« Ce que les métriques globales cachent : évaluation opérationnelle
 d'un détecteur non supervisé Auto-Encodeur + Isolation Forest sur CICIDS2017 »* (in French).
@@ -93,7 +94,13 @@ data, and the consistency of the reference results with the checker.
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff). Zenodo DOI: to be added with the first release.
+See [CITATION.cff](CITATION.cff). Archived on Zenodo: [10.5281/zenodo.25486921](https://doi.org/10.5281/zenodo.25486921).
+
+## Security note
+
+Dependencies are pinned to the exact versions used for the paper, for reproducibility. Keras
+3.12.3 has known vulnerabilities when loading untrusted Keras models or archives; this code only
+loads models it has trained itself. Do not load third-party models with this environment.
 
 ## License
 

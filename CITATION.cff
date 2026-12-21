@@ -9,7 +9,7 @@ authors:
   - family-names: "Sissoko"
     given-names: "Makan"
     orcid: "https://orcid.org/0009-0003-6563-4637"
-# doi: "10.5281/zenodo.XXXXXXX"   # add after the first Zenodo release
+doi: "10.5281/zenodo.25486921"
 repository-code: "https://github.com/Sissoko90/nids-eval-ae-iforest.git"
 keywords:
   - network anomaly detection
