@@ -82,7 +82,8 @@ def main():
         R["resultats"][det] = {k: C.summarize([r[k] for r in rows]) for k in rows[0]}
         r = R["resultats"][det]
         C.log(
-            f"{det}: rappel@1% {r['rappel_fpr_1']['moy']:.3f} ; rappel@0,1% {r['rappel_fpr_01']['moy']:.3f} ; "
+            f"{det}: rappel@1% {r['rappel_fpr_1']['moy']:.3f} ; "
+            f"rappel@0,1% {r['rappel_fpr_01']['moy']:.3f} ; "
             f"alertes/jour {r['alertes_par_jour']['moy']:.0f} ; incidents/jour "
             f"{r['incidents_alertes_par_jour']['moy']:.0f} (précision {r['precision_incident']['moy']:.3f}, "
             f"rappel {r['rappel_incident']['moy']:.3f}) ; précision π=0,1 % {r['precision_pi_01']['moy']:.3f}"
