@@ -31,12 +31,13 @@ python scripts/verifier.py  # compare reports/ with resultats_reference/
 - **What global metrics hide**: at a 1 % actual false positive rate, the reconstruction error
   detects only 10.5 % of attacks; grouped into incidents, 99 % of the alerts are still false.
 - **Corrected labels**: the threshold targeting 1 % false alarms yields 5.4 % on the original
-  CICIDS2017, but 1.5 % on its corrected version: the excess came mostly from labelling errors,
-  not from traffic drift.
+  CICIDS2017, but 1.5 % on its corrected version (1.4 % when "Attempted" flows are excluded): the
+  excess came mostly from labelling errors, not from traffic drift.
 - **Second dataset (corrected CSE-CIC-IDS2018)**: the label-free threshold still holds its target
   (1.3 % actual false positives) and the conclusions on representations still hold, but detection
-  collapses (PR-AUC 0.335 for the reconstruction error, recall 3.3 % at the threshold): results on
-  CICIDS2017 do not transfer to another network.
+  collapses (PR-AUC 0.335 for the reconstruction error, recall 3.3 % at the threshold). Training
+  on benign traffic from all days does not help (0.336): results on CICIDS2017 do not transfer to
+  another network.
 
 ## Installation
 
@@ -75,9 +76,9 @@ reference (1 % relative tolerance by default). Small differences may come from t
 | §3.2 settings chosen on Tuesday | `21_selection_mardi.py` | `experiences/p9_selection_mardi.json` |
 | §3.3 Table 5, day-by-day results | `17_tableaux_figures.py`, `19_metriques_operationnelles.py` | `experiences/tableaux.json`, `experiences/p7_metriques.json` |
 | §3.4 explainability | `17_tableaux_figures.py` | `experiences/tableaux.json` |
-| §3.5 Table 6, drift, corrected labels | `15_derive.py`, `15b_derive_precision.py`, `24_cicids2017_corrige.py` | `experiences/p4_*.json`, `experiences/p12_corrige.json` |
+| §3.5 Tables 6 and 7, drift, corrected labels | `15_derive.py`, `15b_derive_precision.py`, `24_cicids2017_corrige.py` | `experiences/p4_*.json`, `experiences/p12_corrige*.json` |
 | §3.6 recalibration, incidents | `16_recalibration.py`, `16b_frontiere_statique.py`, `25_agregation_soc.py` | `experiences/p5_*.json`, `experiences/p13_soc.json` |
-| Second dataset (corrected CSE-CIC-IDS2018) | `26_csecicids2018.py` | `experiences/p14_cse2018.json` |
+| §3.7 Table 8, second dataset (corrected CSE-CIC-IDS2018) | `26_csecicids2018.py` | `experiences/p14_cse2018.json`, `experiences/p15_cse2018_multi.json` |
 | Figures 1 and 2 | `17_tableaux_figures.py`, `01_eda.py` | `experiences/figures/` |
 
 `common.py` holds data preparation (identical to `02_prepare.py`), models and metrics;

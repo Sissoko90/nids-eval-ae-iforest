@@ -43,9 +43,11 @@ step $R/p10_intermediaire_supervise.json src/22_intermediaire_supervise.py
 step $R/p11_references.json              src/23_references_classiques.py
 if [ -f data/cicids2017_corrige/monday.csv ]; then
   step $R/p12_corrige.json               src/24_cicids2017_corrige.py
+  step $R/p12_corrige_sans_attempted.json src/24_cicids2017_corrige.py --attempted exclure
 else echo "! data/cicids2017_corrige/ missing: corrected CICIDS2017 skipped (see data/README.md)"; fi
 step $R/p13_soc.json                     src/25_agregation_soc.py
 if [ -f data/csecicids2018_corrige/CSECICIDS2018_improved.zip ]; then
   step $R/p14_cse2018.json               src/26_csecicids2018.py
+  step $R/p15_cse2018_multi.json         src/26_csecicids2018.py --apprentissage multi
 else echo "! CSE-CIC-IDS2018 archive missing: second dataset skipped (see data/README.md)"; fi
 echo "Done. Check the results with: $PY scripts/verifier.py"

@@ -1,13 +1,19 @@
 """Reference protocol on the corrected version of CICIDS2017.
 
 Re-extracted and relabelled version by Engelen et al. (WTMC 2021) and Liu et al. (CNS 2022).
-"Attempted" flows are relabelled benign, as recommended by the authors; columns are renamed to
-the original naming so that the same preparation is reused. The false positive rate inside and
-outside attack windows is measured per day, here and on the original data.
+Columns are renamed to the original naming so that the same preparation is reused. The false
+positive rate inside and outside attack windows is measured per day, here and on the original
+data.
 
-Outputs: reports/experiences/p12_corrige.json, data/scores/p12_corrige_s<seed>.npz
+"Attempted" flows (attacks launched without effect) are relabelled benign by default, as
+recommended by the authors; --attempted exclure removes them instead.
+
+Usage: python src/24_cicids2017_corrige.py [--attempted exclure]
+Outputs: reports/experiences/p12_corrige[_sans_attempted].json,
+         data/scores/p12_corrige[_sans_attempted]_s<seed>.npz
 """
 
+import json
 import os
 import sys
 import time
@@ -41,7 +47,13 @@ FAMILLE = {
     **C.FAMILY,
 }
 KEYS = ["pr_auc", "pr_auc_norm", "rappel_fpr_1", "rappel_fpr_01", "roc_auc", "fpr", "tpr", "prevalence"]
-OUT = os.path.join(C.REPORT_DIR, "p12_corrige.json")
+ATTEMPTED = (
+    "exclure"
+    if "--attempted" in sys.argv and sys.argv[sys.argv.index("--attempted") + 1] == "exclure"
+    else "benin"
+)
+SUFFIXE = "_sans_attempted" if ATTEMPTED == "exclure" else ""
+OUT = os.path.join(C.REPORT_DIR, f"p12_corrige{SUFFIXE}.json")
 
 
 def charger():
@@ -52,7 +64,10 @@ def charger():
         parts.append(df)
     df = pd.concat(parts, ignore_index=True)
     attempted = df["Attempted Category"] != -1
-    df.loc[attempted, "Label"] = "BENIGN"
+    if ATTEMPTED == "exclure":
+        df = df.loc[~attempted].reset_index(drop=True)
+    else:
+        df.loc[attempted, "Label"] = "BENIGN"
     df = df.drop(columns=["id", "Attempted Category"]).rename(columns=RENOMMER)
     df["Timestamp"] = pd.to_datetime(df["Timestamp"])
     df["day"] = df["Timestamp"].dt.date
@@ -107,6 +122,7 @@ def main():
     del df
     R = {
         "source": "CICIDS2017_improved.zip (Engelen et al. / Liu et al.)",
+        "flux_attempted": ATTEMPTED,
         "flux_attempted_reclasses_benins": n_att,
         "info": mat["info"],
         "familles_avant_dedup": {k: int(v) for k, v in familles.items()},
@@ -120,7 +136,7 @@ def main():
     for seed in C.SEEDS:
         t1 = time.time()
         s = C.split(mat, seed=seed)
-        f = os.path.join(C.SCORE_DIR, f"p12_corrige_s{seed}.npz")
+        f = os.path.join(C.SCORE_DIR, f"p12_corrige{SUFFIXE}_s{seed}.npz")
         if os.path.exists(f):
             z = np.load(f)
             sc = {m: (z[f"{m}|va"], z[f"{m}|te"]) for m in METHODS}
@@ -144,8 +160,11 @@ def main():
         )
         R["resultats"] = C.summarize_rows(rows, METHODS, KEYS)
         R["par_jour"] = agg_jours(jours)
-        C.ecrire_json(R, OUT, indent=2, ensure_ascii=False)
+        json.dump(R, open(OUT, "w"), indent=2, ensure_ascii=False)
 
+    if ATTEMPTED == "exclure":
+        C.log("terminé")
+        return
     # same daily measures on the original data (scores of the paper)
     meta = np.load(os.path.join(C.SCORE_DIR, f"p1_{final_cfg}_test_meta.npz"))
     jours0 = []
@@ -155,7 +174,7 @@ def main():
             {m: par_jour(z[f"{m}|va"], z[f"{m}|te"], meta["y"], meta["lab"], meta["ts"]) for m in METHODS}
         )
     R["par_jour_origine"] = agg_jours(jours0)
-    C.ecrire_json(R, OUT, indent=2, ensure_ascii=False)
+    json.dump(R, open(OUT, "w"), indent=2, ensure_ascii=False)
     C.log("terminé")
 
 

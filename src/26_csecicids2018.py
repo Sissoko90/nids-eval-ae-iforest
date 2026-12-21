@@ -1,15 +1,19 @@
 """Second dataset: CSE-CIC-IDS2018, corrected version (Liu et al., CNS 2022).
 
-No day is fully benign. Training and validation use flows of the first day that precede its
-first attack (a sample of at most 500,000). The test set, too large for memory, is a sample
-stratified by day and label (about 2 million benign flows, at most 50,000 flows per attack and
-per day); every metric is weighted by the inverse sampling rate, which restores the true
-prevalence. No deduplication (incompatible with weighting). The archive is read without being
-unzipped.
+No day is fully benign. By default, training and validation use flows of the first day that
+precede its first attack (a sample of at most 500,000). With --apprentissage multi, they use
+benign flows drawn from all days instead (labels select the benign flows: an upper bound that
+measures the effect of a less varied training set). The test set, identical in both cases and
+too large for memory, is a sample stratified by day and label (about 2 million benign flows, at
+most 50,000 flows per attack and per day); every metric is weighted by the inverse sampling
+rate, which restores the true prevalence. No deduplication (incompatible with weighting). The
+archive is read without being unzipped.
 
-Output: reports/experiences/p14_cse2018.json
+Usage: python src/26_csecicids2018.py [--apprentissage multi]
+Outputs: reports/experiences/p14_cse2018.json, reports/experiences/p15_cse2018_multi.json
 """
 
+import json
 import os
 import sys
 import time
@@ -26,7 +30,8 @@ import common as C  # noqa: E402
 M12 = import_module("12_ablation_fuite")
 METHODS = M12.METHODS
 ZIP = os.path.join(C.BASE_DIR, "data", "csecicids2018_corrige", "CSECICIDS2018_improved.zip")
-OUT = os.path.join(C.REPORT_DIR, "p14_cse2018.json")
+MULTI = "--apprentissage" in sys.argv and sys.argv[sys.argv.index("--apprentissage") + 1] == "multi"
+OUT = os.path.join(C.REPORT_DIR, "p15_cse2018_multi.json" if MULTI else "p14_cse2018.json")
 RENOMMER = {
     "Src IP": "Source IP",
     "Dst IP": "Destination IP",
@@ -87,6 +92,8 @@ def main():
     tj = np.concatenate(ts_j1)
     n_app = int(((pd.DatetimeIndex(tj).date == premier) & (tj < np.datetime64(t_att))).sum())
     taux_app = min(1.0, N_APP_GARDE / max(n_app, 1))
+    n_benin_total = sum(n for (d, l), n in comptes.items() if l == "BENIGN")
+    taux_multi = min(1.0, N_APP_GARDE / n_benin_total)
     del ts_j1, tj
     taux = {
         (d, l): (taux_b if l == "BENIGN" else min(1.0, MAX_ATTAQUE / n))
@@ -107,10 +114,15 @@ def main():
             n_att_total += n_att
             ch["Timestamp"] = pd.to_datetime(ch["Timestamp"], format="mixed")
             jour = ch["Timestamp"].dt.date
-            app = ((jour == premier) & (ch["Timestamp"] < t_att)).to_numpy()
-            app &= rng.random(len(ch)) < taux_app
+            u_app = rng.random(len(ch))
             r = np.array([taux.get((d, l), 0.0) for d, l in zip(jour, ch["Label"])])
             garde_test = rng.random(len(ch)) < r
+            if MULTI:
+                # benign flows of all days, outside the test sample (labels are used
+                # to select benign flows: an upper bound, clean benign training)
+                app = ((ch["Label"] == "BENIGN").to_numpy() & ~garde_test) & (u_app < taux_multi)
+            else:
+                app = ((jour == premier) & (ch["Timestamp"] < t_att)).to_numpy() & (u_app < taux_app)
             ch["poids"] = np.where(app, 1.0, np.where(garde_test, 1.0 / np.maximum(r, 1e-12), 0.0))
             ch["role"] = np.where(app, "app", np.where(garde_test, "test", ""))
             parts.append(ch[ch["role"] != ""])
@@ -144,6 +156,9 @@ def main():
     R = {
         "source": "CSECICIDS2018_improved.zip (Liu et al., CNS 2022)",
         "fichiers": noms,
+        "apprentissage": "bénin de toutes les journées"
+        if MULTI
+        else "première journée avant la première attaque",
         "journee_apprentissage": str(premier),
         "debut_premiere_attaque": str(t_att),
         "journees_test": [str(d) for d in test_jours],
@@ -224,7 +239,7 @@ def main():
             }
             for m in METHODS
         }
-        C.ecrire_json(R, OUT, indent=2, ensure_ascii=False, default=str)
+        json.dump(R, open(OUT, "w"), indent=2, ensure_ascii=False, default=str)
     C.log("terminé")
 
 
