@@ -46,6 +46,9 @@ if [ -f data/cicids2017_corrige/monday.csv ]; then
   step $R/p12_corrige_sans_attempted.json src/24_cicids2017_corrige.py --attempted exclure
 else echo "! data/cicids2017_corrige/ missing: corrected CICIDS2017 skipped (see data/README.md)"; fi
 step $R/p13_soc.json                     src/25_agregation_soc.py
+if [ -f data/cicids2017_corrige/monday.csv ]; then
+  step $R/p16_operationnel_corrige.json  src/27_operationnel_corrige.py
+fi
 if [ -f data/csecicids2018_corrige/CSECICIDS2018_improved.zip ]; then
   step $R/p14_cse2018.json               src/26_csecicids2018.py
   step $R/p15_cse2018_multi.json         src/26_csecicids2018.py --apprentissage multi

@@ -78,6 +78,7 @@ reference (1 % relative tolerance by default). Small differences may come from t
 | §3.4 explainability | `17_tableaux_figures.py` | `experiences/tableaux.json` |
 | §3.5 Tables 6 and 7, drift, corrected labels | `15_derive.py`, `15b_derive_precision.py`, `24_cicids2017_corrige.py` | `experiences/p4_*.json`, `experiences/p12_corrige*.json` |
 | §3.6 recalibration, incidents | `16_recalibration.py`, `16b_frontiere_statique.py`, `25_agregation_soc.py` | `experiences/p5_*.json`, `experiences/p13_soc.json` |
+| §3.5 operational measures on corrected labels | `27_operationnel_corrige.py` | `experiences/p16_operationnel_corrige.json` |
 | §3.7 Table 8, second dataset (corrected CSE-CIC-IDS2018) | `26_csecicids2018.py` | `experiences/p14_cse2018.json`, `experiences/p15_cse2018_multi.json` |
 | Figures 1 and 2 | `17_tableaux_figures.py`, `01_eda.py` | `experiences/figures/` |
 
