@@ -8,7 +8,7 @@
       "orcid": "0009-0003-6563-4637"
     }
   ],
-  "license": "MIT",
+  "license": "mit",
   "keywords": [
     "network anomaly detection",
     "autoencoder",
