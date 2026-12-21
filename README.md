@@ -40,10 +40,12 @@ python scripts/verifier.py  # compare reports/ with resultats_reference/
 
 ## Installation
 
-Python 3.10. Tested on macOS (Apple M4, 10 cores, 16 GB RAM), no GPU.
+Python 3.11 to 3.13. Tested on macOS (Apple M4, 10 cores, 16 GB RAM), no GPU. The reference
+results were produced with Python 3.10 and Keras 3.12.3; the dependencies are now pinned to
+Keras 3.15.0, which fixes known vulnerabilities. Expect at most small numerical differences.
 
 ```bash
-python3.10 -m venv .venv && source .venv/bin/activate
+python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
@@ -90,17 +92,17 @@ ruff check . && pytest -q
 ```
 
 The CI (GitHub Actions) checks style, byte-compilation, unit tests of `common.py` on synthetic
-data, and the consistency of the reference results with the checker.
+data (Python 3.11 and 3.13), and the consistency of the reference results with the checker.
+Separate workflows run CodeQL, pip-audit, Bandit and a dependency review on pull requests.
 
 ## Citation
 
 See [CITATION.cff](CITATION.cff). Archived on Zenodo: [10.5281/zenodo.25486921](https://doi.org/10.5281/zenodo.25486921).
 
-## Security note
+## Security
 
-Dependencies are pinned to the exact versions used for the paper, for reproducibility. Keras
-3.12.3 has known vulnerabilities when loading untrusted Keras models or archives; this code only
-loads models it has trained itself. Do not load third-party models with this environment.
+Dependencies are scanned on every push and every week (pip-audit, Dependabot), the code with
+CodeQL and Bandit. To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## License
 
