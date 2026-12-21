@@ -32,6 +32,10 @@ python scripts/verifier.py  # compare reports/ with resultats_reference/
 - **Corrected labels**: the threshold targeting 1 % false alarms yields 5.4 % on the original
   CICIDS2017, but 1.5 % on its corrected version: the excess came mostly from labelling errors,
   not from traffic drift.
+- **Second dataset (corrected CSE-CIC-IDS2018)**: the label-free threshold still holds its target
+  (1.3 % actual false positives) and the conclusions on representations still hold, but detection
+  collapses (PR-AUC 0.335 for the reconstruction error, recall 3.3 % at the threshold): results on
+  CICIDS2017 do not transfer to another network.
 
 ## Installation
 

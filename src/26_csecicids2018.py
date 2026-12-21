@@ -36,9 +36,10 @@ RENOMMER = {
     "FWD Init Win Bytes": "Init_Win_bytes_forward",
     "Bwd Init Win Bytes": "Init_Win_bytes_backward",
 }
-N_TEST_BENIN = 2_500_000  # benign flows sampled in the test set (all days)
+N_TEST_BENIN = 2_000_000  # benign flows sampled in the test set (all days)
 MAX_ATTAQUE = 50_000  # per (day, label)
 MAX_APP = 500_000  # training + validation
+N_APP_GARDE = 600_000  # flows before the first attack kept (sample)
 CHUNK = 500_000
 
 
@@ -64,7 +65,7 @@ def main():
     C.log(f"{len(noms)} fichiers : {noms}")
 
     # pass 1: counts
-    comptes, debut = {}, {}
+    comptes, debut, ts_j1 = {}, {}, []
     for nom in noms:
         for ch in lire(z, nom, usecols=["Timestamp", "Label", "Attempted Category"]):
             ch, _ = reclasser(ch)
@@ -72,6 +73,7 @@ def main():
             jour = ts.dt.date
             for (d, l), n in ch.groupby([jour, ch["Label"]]).size().items():
                 comptes[(d, l)] = comptes.get((d, l), 0) + int(n)
+            ts_j1.append(ts[jour == min(jour)].to_numpy(dtype="datetime64[ns]"))
             att = (ch["Label"] != "BENIGN").to_numpy()
             if att.any():
                 for d, t in ts[att].groupby(jour[att]).min().items():
@@ -83,12 +85,19 @@ def main():
     test_jours = jours[1:]
     n_benin_test = sum(n for (d, l), n in comptes.items() if l == "BENIGN" and d in test_jours)
     taux_b = min(1.0, N_TEST_BENIN / n_benin_test)
+    tj = np.concatenate(ts_j1)
+    n_app = int(((pd.DatetimeIndex(tj).date == premier) & (tj < np.datetime64(t_att))).sum())
+    taux_app = min(1.0, N_APP_GARDE / max(n_app, 1))
+    del ts_j1, tj
     taux = {
         (d, l): (taux_b if l == "BENIGN" else min(1.0, MAX_ATTAQUE / n))
         for (d, l), n in comptes.items()
         if d in test_jours
     }
-    C.log(f"jours {jours} ; apprentissage : {premier} avant {t_att} ; taux bénin test {taux_b:.4f}")
+    C.log(
+        f"jours {jours} ; apprentissage : {premier} avant {t_att} ({n_app} flux, taux {taux_app:.3f}) ; "
+        f"taux bénin test {taux_b:.4f}"
+    )
 
     # pass 2: sample
     rng = np.random.default_rng(0)
@@ -100,6 +109,7 @@ def main():
             ch["Timestamp"] = pd.to_datetime(ch["Timestamp"], format="mixed")
             jour = ch["Timestamp"].dt.date
             app = ((jour == premier) & (ch["Timestamp"] < t_att)).to_numpy()
+            app &= rng.random(len(ch)) < taux_app
             r = np.array([taux.get((d, l), 0.0) for d, l in zip(jour, ch["Label"])])
             garde_test = rng.random(len(ch)) < r
             ch["poids"] = np.where(app, 1.0, np.where(garde_test, 1.0 / np.maximum(r, 1e-12), 0.0))
@@ -140,6 +150,8 @@ def main():
         "journees_test": [str(d) for d in test_jours],
         "flux_attempted_reclasses_benins": n_att_total,
         "taux_benin_test": taux_b,
+        "flux_avant_premiere_attaque": n_app,
+        "taux_apprentissage": taux_app,
         "flux_invalides_retires": int(bad.sum()),
         "comptes_reels": {f"{d}|{l}": n for (d, l), n in sorted(comptes.items())},
         "n_app_disponibles": int(len(i_app)),
