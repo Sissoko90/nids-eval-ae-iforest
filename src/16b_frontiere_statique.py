@@ -7,7 +7,6 @@ flows: false positive rate, recall, alerts per day and precision at a prevalence
 Output: reports/experiences/p5_frontiere_statique.json
 """
 
-import json
 import os
 import sys
 
@@ -52,9 +51,7 @@ def main():
         R["detecteurs"][det] = {
             str(q): {k: C.summarize([r[k] for r in v]) for k in v[0]} for q, v in rows.items()
         }
-    json.dump(
-        R, open(os.path.join(C.REPORT_DIR, "p5_frontiere_statique.json"), "w"), indent=2, ensure_ascii=False
-    )
+    C.ecrire_json(R, os.path.join(C.REPORT_DIR, "p5_frontiere_statique.json"), indent=2, ensure_ascii=False)
     C.log("frontière écrite")
 
 

@@ -10,7 +10,6 @@ interquartile range), and location of the error inside or outside attack windows
 Output: reports/experiences/p4_derive.json
 """
 
-import json
 import os
 import sys
 
@@ -118,7 +117,7 @@ def main():
         }
         for d in D
     }
-    json.dump(R, open(out, "w"), indent=2, ensure_ascii=False)
+    C.ecrire_json(R, out, indent=2, ensure_ascii=False)
 
     # B. values outside [0, 1]
     s = C.split(mat, seed=42, clip=False)
@@ -141,7 +140,7 @@ def main():
             "variables_les_plus_hors_plage": {feat[j]: round(float(o[:, j].mean()), 4) for j in top},
         }
     R["B_hors_plage_benin"] = B
-    json.dump(R, open(out, "w"), indent=2, ensure_ascii=False)
+    C.ecrire_json(R, out, indent=2, ensure_ascii=False)
     oor_te = (s["Xte"] < 0) | (s["Xte"] > 1)
     del s
 
@@ -194,7 +193,7 @@ def main():
                 for j in top
             },
         }
-    json.dump(R, open(out, "w"), indent=2, ensure_ascii=False)
+    C.ecrire_json(R, out, indent=2, ensure_ascii=False)
 
     # D. robust scaling
     Dres = {d: [] for d in D}
@@ -220,7 +219,7 @@ def main():
         "fpr_global_alpha1": C.summarize(fpr_glob),
         "par_jour": {d: agg(v) for d, v in Dres.items()},
     }
-    json.dump(R, open(out, "w"), indent=2, ensure_ascii=False)
+    C.ecrire_json(R, out, indent=2, ensure_ascii=False)
 
     # E. location and construction
     z = np.load(os.path.join(C.SCORE_DIR, f"p1_{final_cfg}_s42.npz"))
@@ -253,7 +252,7 @@ def main():
             int(h): round(float(e[b][hours == h].mean()), 6) for h in sorted(set(hours))
         }
     R["E_localisation_graine42"] = E
-    json.dump(R, open(out, "w"), indent=2, ensure_ascii=False)
+    C.ecrire_json(R, out, indent=2, ensure_ascii=False)
     C.log("terminé")
 
 

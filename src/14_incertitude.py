@@ -8,7 +8,6 @@
 Output: reports/experiences/p3_incertitude.json
 """
 
-import json
 import os
 import sys
 from itertools import combinations
@@ -101,9 +100,7 @@ def main():
                 }
             )
         R["bootstrap"][name] = res
-        json.dump(
-            R, open(os.path.join(C.REPORT_DIR, "p3_incertitude.json"), "w"), indent=2, ensure_ascii=False
-        )
+        C.ecrire_json(R, os.path.join(C.REPORT_DIR, "p3_incertitude.json"), indent=2, ensure_ascii=False)
     C.log("terminé")
 
 

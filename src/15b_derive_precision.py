@@ -9,7 +9,6 @@
 Output: reports/experiences/p4_precision.json
 """
 
-import json
 import os
 import sys
 
@@ -39,7 +38,7 @@ def s6(vals):
 
 
 def load():
-    return json.load(open(OUT)) if os.path.exists(OUT) else {}
+    return C.lire_json(OUT) if os.path.exists(OUT) else {}
 
 
 def ratios():
@@ -81,7 +80,7 @@ def ratios():
     }
     out = load()
     out["ratios"] = R
-    json.dump(out, open(OUT, "w"), indent=2, ensure_ascii=False)
+    C.ecrire_json(out, OUT, indent=2, ensure_ascii=False)
     C.log("ratios écrits")
 
 
@@ -129,7 +128,7 @@ def fenetres():
     }
     out = load()
     out["fenetres"] = R
-    json.dump(out, open(OUT, "w"), indent=2, ensure_ascii=False)
+    C.ecrire_json(out, OUT, indent=2, ensure_ascii=False)
     C.log("fenêtres écrites")
 
 
@@ -170,7 +169,7 @@ def saturation():
         C.log(f"saturation graine {seed}")
     out = load()
     out["saturation"] = {k: {m: s6([r[m] for r in v]) for m in v[0]} for k, v in S.items()}
-    json.dump(out, open(OUT, "w"), indent=2, ensure_ascii=False)
+    C.ecrire_json(out, OUT, indent=2, ensure_ascii=False)
     C.log("saturation écrite")
 
 

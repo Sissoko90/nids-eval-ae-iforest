@@ -7,7 +7,6 @@ SVM (RBF kernel, nu = 0.01), fitted on a sample of the benign training flows (20
 Outputs: reports/experiences/p11_references.json, data/scores/p11_ref_s<seed>.npz
 """
 
-import json
 import os
 import sys
 import time
@@ -32,14 +31,14 @@ def par_blocs(f, X, n=200_000):
 
 
 def ecrire(rows):
-    json.dump(
+    C.ecrire_json(
         {
             "n_reference_knn_lof": N_VOISINS,
             "n_reference_ocsvm": N_OCSVM,
             "graines_faites": len(rows),
             "resultats": C.summarize_rows(rows, REFS, KEYS),
         },
-        open(OUT, "w"),
+        OUT,
         indent=2,
         ensure_ascii=False,
     )

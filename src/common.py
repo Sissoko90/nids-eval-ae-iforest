@@ -6,6 +6,7 @@ PCA, Isolation Forest and scaler only ever see benign traffic; the threshold is 
 quantile of the benign validation scores. Test labels are only used for evaluation.
 """
 
+import json
 import os
 import time
 
@@ -457,3 +458,15 @@ def metrics_ext(sva, ste, yte):
 
 def summarize_rows(rows, methods, keys):
     return {m: {k: summarize([r[m][k] for r in rows]) for k in keys} for m in methods}
+
+
+def lire_json(chemin):
+    """Read a JSON file (UTF-8)."""
+    with open(chemin, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def ecrire_json(obj, chemin, **kw):
+    """Write a JSON file (UTF-8); keyword arguments are passed to json.dump."""
+    with open(chemin, "w", encoding="utf-8") as f:
+        json.dump(obj, f, **kw)

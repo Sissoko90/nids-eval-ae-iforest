@@ -10,7 +10,6 @@ Outputs: reports/experiences/p3_representations.json,
          data/scores/p3_acprecon32_s<seed>.npz, data/scores/p3_deep_s<seed>.npz
 """
 
-import json
 import os
 import sys
 import time
@@ -150,7 +149,7 @@ def main():
             "mse_val": C.summarize([r["mse_val"] for r in deep]),
             "parametres": deep[0]["parametres"],
         }
-        json.dump(R, open(out, "w"), indent=2, ensure_ascii=False)
+        C.ecrire_json(R, out, indent=2, ensure_ascii=False)
     C.log("terminé")
 
 

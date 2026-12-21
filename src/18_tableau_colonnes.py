@@ -7,7 +7,6 @@ p1_identifiants.json.
 Outputs: reports/experiences/p1_colonnes.csv, reports/experiences/p1_colonnes.json
 """
 
-import json
 import os
 import sys
 
@@ -29,7 +28,7 @@ META_RAISON = "métadonnée de la chaîne (étiquette, fichier source, jour), pa
 
 
 def main():
-    p1 = json.load(open(os.path.join(C.REPORT_DIR, "p1_identifiants.json")))
+    p1 = C.lire_json(os.path.join(C.REPORT_DIR, "p1_identifiants.json"))
     dec = p1["decision"]
     pf = pq.ParquetFile(C.PARQUET)
     names = pf.schema_arrow.names
@@ -125,7 +124,7 @@ def main():
         "dupliquees": dup_de,
         "constantes": constantes,
     }
-    json.dump(resume, open(os.path.join(C.REPORT_DIR, "p1_colonnes.json"), "w"), indent=2, ensure_ascii=False)
+    C.ecrire_json(resume, os.path.join(C.REPORT_DIR, "p1_colonnes.json"), indent=2, ensure_ascii=False)
     C.log(f"{len(names)} colonnes brutes -> {len(entree)} variables d'entrée (contrôle OK)")
     print(out.groupby(["categorie", "supprimee"]).size())
 

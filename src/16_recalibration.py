@@ -15,7 +15,6 @@ a prevalence of 1 % and 0.1 %.
 Output: reports/experiences/p5_recalibration.json
 """
 
-import json
 import os
 import sys
 
@@ -106,7 +105,7 @@ def main():
                 for name, rows in pols.items()
             }
         R["declenchements"] = trig_log
-        json.dump(R, open(out, "w"), indent=2, ensure_ascii=False)
+        C.ecrire_json(R, out, indent=2, ensure_ascii=False)
 
     for seed in C.SEEDS:
         z = np.load(os.path.join(C.SCORE_DIR, f"p1_{final_cfg}_s{seed}.npz"))

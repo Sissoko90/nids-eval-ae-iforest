@@ -9,7 +9,6 @@ representations, effect of k, drift, recalibration.
 """
 
 import argparse
-import json
 import os
 import sys
 
@@ -39,7 +38,7 @@ LABELS = {
 
 
 def J(name):
-    return json.load(open(os.path.join(C.REPORT_DIR, name)))
+    return C.lire_json(os.path.join(C.REPORT_DIR, name))
 
 
 # Tables
@@ -124,7 +123,7 @@ def tables(det, final_cfg, final_drop):
             {"variable": feat[j], "part": round(float(contrib[j] / contrib.sum()), 3)} for j in top
         ],
     }
-    json.dump(T, open(os.path.join(C.REPORT_DIR, "tableaux.json"), "w"), indent=2, ensure_ascii=False)
+    C.ecrire_json(T, os.path.join(C.REPORT_DIR, "tableaux.json"), indent=2, ensure_ascii=False)
     return T
 
 

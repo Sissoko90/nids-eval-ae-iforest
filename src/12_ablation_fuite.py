@@ -15,7 +15,6 @@ oracle threshold (an unattainable bound) and a trivial supervised rule (source I
 Output: reports/experiences/p2_fuite.json
 """
 
-import json
 import os
 import sys
 import time
@@ -40,7 +39,7 @@ CFG_NAMES = {
 
 
 def final_config():
-    p1 = json.load(open(os.path.join(C.REPORT_DIR, "p1_identifiants.json")))
+    p1 = C.lire_json(os.path.join(C.REPORT_DIR, "p1_identifiants.json"))
     drop = tuple(c for c in ("Destination Port", "Protocol") if p1["decision"][c]["supprimer"])
     return p1, drop, CFG_NAMES[drop]
 
@@ -136,7 +135,7 @@ def main():
                 + f" ({time.time() - t0:.0f} s)"
             )
         R["protocoles"][name] = {"info": info, "resultats": agg(rows)}
-        json.dump(R, open(os.path.join(C.REPORT_DIR, "p2_fuite.json"), "w"), indent=2, ensure_ascii=False)
+        C.ecrire_json(R, os.path.join(C.REPORT_DIR, "p2_fuite.json"), indent=2, ensure_ascii=False)
         del mat
 
     # (d) final protocol: scores already produced by 11_ablation_identifiants.py
@@ -160,7 +159,7 @@ def main():
         },
         "resultats": agg(rows),
     }
-    json.dump(R, open(os.path.join(C.REPORT_DIR, "p2_fuite.json"), "w"), indent=2, ensure_ascii=False)
+    C.ecrire_json(R, os.path.join(C.REPORT_DIR, "p2_fuite.json"), indent=2, ensure_ascii=False)
     C.log("terminé")
 
 

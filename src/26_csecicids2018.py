@@ -10,7 +10,6 @@ unzipped.
 Output: reports/experiences/p14_cse2018.json
 """
 
-import json
 import os
 import sys
 import time
@@ -225,7 +224,7 @@ def main():
             }
             for m in METHODS
         }
-        json.dump(R, open(OUT, "w"), indent=2, ensure_ascii=False, default=str)
+        C.ecrire_json(R, OUT, indent=2, ensure_ascii=False, default=str)
     C.log("terminé")
 
 

@@ -7,7 +7,6 @@ labels.
 Output: reports/experiences/p8_doublons.json
 """
 
-import json
 import os
 import sys
 
@@ -77,7 +76,7 @@ def main():
             par_lab.sort_values("doublons", ascending=False).reset_index().to_dict("records")
         ),
     }
-    json.dump(R, open(os.path.join(C.REPORT_DIR, "p8_doublons.json"), "w"), indent=2, ensure_ascii=False)
+    C.ecrire_json(R, os.path.join(C.REPORT_DIR, "p8_doublons.json"), indent=2, ensure_ascii=False)
     C.log(
         f"doublons {R['doublons']} ({R['part_doublons']:.1%}) ; "
         f"prévalence {prev_avant:.3f} → {prev_apres:.3f}"

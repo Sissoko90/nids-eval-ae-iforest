@@ -39,8 +39,10 @@ def main():
             if not os.path.exists(nouv):
                 print(f"missing: {os.path.relpath(nouv, RACINE)}")
                 continue
-            a = dict(feuilles(json.load(open(ref))))
-            b = dict(feuilles(json.load(open(nouv))))
+            with open(ref, encoding="utf-8") as f:
+                a = dict(feuilles(json.load(f)))
+            with open(nouv, encoding="utf-8") as f:
+                b = dict(feuilles(json.load(f)))
             n_fich += 1
             for k, v in a.items():
                 if k not in b or (math.isnan(v) and math.isnan(b[k])):

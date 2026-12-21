@@ -17,7 +17,6 @@ Usage: python src/11_ablation_identifiants.py --config base   (then the other co
 Outputs: reports/experiences/p1_identifiants.json, data/scores/p1_<config>_s<seed>.npz
 """
 
-import json
 import os
 import sys
 import time
@@ -105,7 +104,7 @@ def run_config(name):
             + f"  ({r['_meta']['duree_s']} s)"
         )
     R["par_graine"] = rows
-    json.dump(R, open(os.path.join(C.REPORT_DIR, f"p1_part_{name}.json"), "w"), indent=2, ensure_ascii=False)
+    C.ecrire_json(R, os.path.join(C.REPORT_DIR, f"p1_part_{name}.json"), indent=2, ensure_ascii=False)
 
 
 def aggregate():
@@ -117,7 +116,7 @@ def aggregate():
     }
     per = {}
     for name in CONFIGS:
-        part = json.load(open(os.path.join(C.REPORT_DIR, f"p1_part_{name}.json")))
+        part = C.lire_json(os.path.join(C.REPORT_DIR, f"p1_part_{name}.json"))
         per[name] = part.pop("par_graine")
         part["resultats"] = {
             m: {
@@ -172,7 +171,7 @@ def aggregate():
         hit = [c for c in comps if c["variante"] == var and c["critere_atteint"]]
         dec[col] = {"supprimer": bool(hit), "methodes_concernees": [c["methode"] for c in hit]}
     R["decision"] = dec
-    json.dump(R, open(os.path.join(C.REPORT_DIR, "p1_identifiants.json"), "w"), indent=2, ensure_ascii=False)
+    C.ecrire_json(R, os.path.join(C.REPORT_DIR, "p1_identifiants.json"), indent=2, ensure_ascii=False)
     C.log(f"décision : {dec}")
 
 

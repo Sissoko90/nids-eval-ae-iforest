@@ -93,3 +93,10 @@ def test_metrics_threshold_calibrated_on_validation():
     m = C.metrics(sva, ste, y)
     assert m["seuil"] == pytest.approx(0.99)
     assert m["tpr"] == 1.0 and m["fpr"] == 0.0
+
+
+def test_json_round_trip(tmp_path):
+    chemin = tmp_path / "resultat.json"
+    obj = {"pr_auc": 0.722, "détecteur": "AE reconstruction", "valeurs": [1, 2.5]}
+    C.ecrire_json(obj, chemin, indent=2, ensure_ascii=False)
+    assert C.lire_json(chemin) == obj

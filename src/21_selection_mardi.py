@@ -7,7 +7,6 @@ calibrated on Monday. Saved scores are reused when the chosen setting is the def
 Output: reports/experiences/p9_selection_mardi.json
 """
 
-import json
 import os
 import sys
 import time
@@ -63,7 +62,7 @@ def main():
     jour = pd.DatetimeIndex(meta["ts"]).date
     mar = np.flatnonzero(jour == C.DAYS["mardi"])
     mv = np.flatnonzero(jour > C.DAYS["mardi"])
-    R = json.load(open(OUT)) if os.path.exists(OUT) else {}
+    R = C.lire_json(OUT) if os.path.exists(OUT) else {}
     R.update(
         {
             "graines_selection": SEL_SEEDS,
@@ -113,7 +112,7 @@ def main():
                         )
             C.log(f"grille mardi, graine {seed} terminée ({time.time() - t0:.0f} s)")
             R["grille_mardi"] = {key: C.summarize(v) for key, v in G.items()}
-            json.dump(R, open(OUT, "w"), indent=2, ensure_ascii=False)
+            C.ecrire_json(R, OUT, indent=2, ensure_ascii=False)
         R["grille_terminee"] = True
 
     # 2. choice
@@ -159,7 +158,7 @@ def main():
                 for k in ("pr_auc", "pr_auc_norm", "rappel_fpr_1", "rappel_fpr_01", "fpr", "tpr")
             },
         }
-        json.dump(R, open(OUT, "w"), indent=2, ensure_ascii=False)
+        C.ecrire_json(R, OUT, indent=2, ensure_ascii=False)
     C.log("terminé")
 
 

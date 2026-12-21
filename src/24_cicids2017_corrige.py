@@ -8,7 +8,6 @@ outside attack windows is measured per day, here and on the original data.
 Outputs: reports/experiences/p12_corrige.json, data/scores/p12_corrige_s<seed>.npz
 """
 
-import json
 import os
 import sys
 import time
@@ -145,7 +144,7 @@ def main():
         )
         R["resultats"] = C.summarize_rows(rows, METHODS, KEYS)
         R["par_jour"] = agg_jours(jours)
-        json.dump(R, open(OUT, "w"), indent=2, ensure_ascii=False)
+        C.ecrire_json(R, OUT, indent=2, ensure_ascii=False)
 
     # same daily measures on the original data (scores of the paper)
     meta = np.load(os.path.join(C.SCORE_DIR, f"p1_{final_cfg}_test_meta.npz"))
@@ -156,7 +155,7 @@ def main():
             {m: par_jour(z[f"{m}|va"], z[f"{m}|te"], meta["y"], meta["lab"], meta["ts"]) for m in METHODS}
         )
     R["par_jour_origine"] = agg_jours(jours0)
-    json.dump(R, open(OUT, "w"), indent=2, ensure_ascii=False)
+    C.ecrire_json(R, OUT, indent=2, ensure_ascii=False)
     C.log("terminé")
 
 

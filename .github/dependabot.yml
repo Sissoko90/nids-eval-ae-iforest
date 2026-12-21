@@ -1,10 +1,12 @@
 version: 2
 updates:
+  # Python packages stay pinned to keep the results reproducible: only security updates
+  # (Dependabot security updates) are proposed, no routine version bumps.
   - package-ecosystem: pip
     directory: "/"
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
   - package-ecosystem: github-actions
     directory: "/"
     schedule:

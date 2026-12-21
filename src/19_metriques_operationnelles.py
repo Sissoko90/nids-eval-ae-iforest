@@ -10,7 +10,6 @@ From the saved scores of the reference protocol, 10 seeds:
 Output: reports/experiences/p7_metriques.json
 """
 
-import json
 import os
 import sys
 
@@ -96,7 +95,7 @@ def main():
             [c["mer_ven"] for c in choix], PRINCIPAUX, ["pr_auc", "pr_auc_norm", "rappel_fpr_1", "fpr"]
         ),
     }
-    json.dump(R, open(os.path.join(C.REPORT_DIR, "p7_metriques.json"), "w"), indent=2, ensure_ascii=False)
+    C.ecrire_json(R, os.path.join(C.REPORT_DIR, "p7_metriques.json"), indent=2, ensure_ascii=False)
     C.log("terminé")
 
 

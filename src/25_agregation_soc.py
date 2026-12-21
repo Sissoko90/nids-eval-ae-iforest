@@ -9,7 +9,6 @@ incident-level precision and recall.
 Output: reports/experiences/p13_soc.json
 """
 
-import json
 import os
 import sys
 from importlib import import_module
@@ -108,7 +107,7 @@ def main():
                 },
             }
         R["resultats"][det] = out
-        json.dump(R, open(OUT, "w"), indent=2, ensure_ascii=False)
+        C.ecrire_json(R, OUT, indent=2, ensure_ascii=False)
     C.log("terminé")
 
 

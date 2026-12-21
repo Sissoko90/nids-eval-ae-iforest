@@ -10,7 +10,6 @@ B. Random forest (100 trees, max_samples = 0.3) under (a), (b) and (c), trained 
 Output: reports/experiences/p10_intermediaire_supervise.json
 """
 
-import json
 import os
 import sys
 import time
@@ -64,7 +63,7 @@ def rf_metrics(Xtr, ytr, Xte, yte, seed, feat=None):
 
 
 def save(R):
-    json.dump(R, open(OUT, "w"), indent=2, ensure_ascii=False)
+    C.ecrire_json(R, OUT, indent=2, ensure_ascii=False)
 
 
 def main():
@@ -72,7 +71,7 @@ def main():
     eff = p1["configs"][final_cfg]["effectifs"]
     cap = (eff["train"], eff["val"])
     df = C.load_flows()
-    R = json.load(open(OUT)) if os.path.exists(OUT) else {}
+    R = C.lire_json(OUT) if os.path.exists(OUT) else {}
     R.update({"rf": RF, "tailles_train_val_c": cap})
 
     # A. protocol (c')
