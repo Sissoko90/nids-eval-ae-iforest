@@ -1,0 +1,21 @@
+{
+  "title": "What global metrics hide: unsupervised Autoencoder + Isolation Forest intrusion detection on CICIDS2017 (code and results)",
+  "upload_type": "software",
+  "description": "Code and reference results reproducing every number, table and figure of the paper (CICIDS2017, its corrected version and the corrected CSE-CIC-IDS2018; 10 seeds). One command recomputes everything (scripts/run_all.sh), another checks the outcome (scripts/verifier.py).",
+  "creators": [
+    {
+      "name": "Sissoko, Makan",
+      "orcid": "0009-0003-6563-4637"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "network anomaly detection",
+    "autoencoder",
+    "isolation forest",
+    "CICIDS2017",
+    "CSE-CIC-IDS2018",
+    "evaluation protocol"
+  ],
+  "language": "eng"
+}

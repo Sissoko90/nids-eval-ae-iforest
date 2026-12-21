@@ -1,0 +1,9 @@
+source_file,flux,debut,fin,benin,attaques,pct_attaques
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,225745,2017-07-07 15:30:00,2017-07-07 17:02:00,97718,128027,56.71
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,286467,2017-07-07 13:00:00,2017-07-07 15:29:00,127537,158930,55.48
+Friday-WorkingHours-Morning.pcap_ISCX.csv,191033,2017-07-07 08:59:00,2017-07-07 12:59:00,189067,1966,1.03
+Monday-WorkingHours.pcap_ISCX.csv,529918,2017-07-03 08:55:58,2017-07-03 17:01:34,529918,0,0.0
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,288602,2017-07-06 13:00:00,2017-07-06 17:04:00,288566,36,0.01
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,170366,2017-07-06 08:59:00,2017-07-06 12:59:00,168186,2180,1.28
+Tuesday-WorkingHours.pcap_ISCX.csv,445909,2017-07-04 08:53:00,2017-07-04 17:00:00,432074,13835,3.1
+Wednesday-workingHours.pcap_ISCX.csv,692703,2017-07-05 08:42:00,2017-07-05 17:10:00,440031,252672,36.48

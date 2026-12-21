@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper and the Zenodo archive."
+title: "What global metrics hide: unsupervised Autoencoder + Isolation Forest intrusion detection on CICIDS2017 (code and results)"
+type: software
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-21"
+authors:
+  - family-names: "Sissoko"
+    given-names: "Makan"
+    orcid: "https://orcid.org/0009-0003-6563-4637"
+# doi: "10.5281/zenodo.XXXXXXX"   # add after the first Zenodo release
+repository-code: "https://github.com/Sissoko90/nids-eval-ae-iforest.git"
+keywords:
+  - network anomaly detection
+  - autoencoder
+  - isolation forest
+  - CICIDS2017
+  - CSE-CIC-IDS2018
+  - evaluation protocol

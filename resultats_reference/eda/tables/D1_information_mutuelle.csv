@@ -1,0 +1,85 @@
+,mi,type
+Source IP,0.4858586228465305,Identifiant
+Destination IP,0.45157850898992213,Identifiant
+Timestamp,0.3814076266555244,Identifiant
+Average Packet Size,0.33408886766624746,Caractéristique
+Packet Length Variance,0.33400154498076917,Caractéristique
+Packet Length Std,0.333794478005613,Caractéristique
+Packet Length Mean,0.3062514797522695,Caractéristique
+Total Length of Bwd Packets,0.29443137007064246,Caractéristique
+Subflow Bwd Bytes,0.2935121168217196,Caractéristique
+Destination Port,0.28463052425269963,Identifiant
+Bwd Packet Length Mean,0.28240044094118977,Caractéristique
+Avg Bwd Segment Size,0.28234857605121677,Caractéristique
+Total Length of Fwd Packets,0.28046952973312256,Caractéristique
+Subflow Fwd Bytes,0.2801256660976781,Caractéristique
+Init_Win_bytes_forward,0.2678615369801003,Caractéristique
+Max Packet Length,0.25979409872212766,Caractéristique
+Bwd Packet Length Max,0.25869064747484716,Caractéristique
+Init_Win_bytes_backward,0.2480185192092914,Caractéristique
+Fwd Packet Length Max,0.2460352219743489,Caractéristique
+Flow IAT Max,0.20475296256089126,Caractéristique
+Avg Fwd Segment Size,0.20378510994265708,Caractéristique
+Fwd Packet Length Mean,0.20300396959505984,Caractéristique
+Flow Bytes/s,0.2004720618771696,Caractéristique
+Flow Duration,0.18977530049939006,Caractéristique
+Bwd Packet Length Std,0.18924571981668215,Caractéristique
+Bwd Packets/s,0.18845907438066734,Caractéristique
+Fwd IAT Max,0.18147933102762903,Caractéristique
+Bwd Header Length,0.1759285459119171,Caractéristique
+Flow Packets/s,0.17521554417877572,Caractéristique
+Fwd Packets/s,0.17478699067003478,Caractéristique
+Fwd Header Length.1,0.17053879557145857,Caractéristique
+Fwd Header Length,0.16927286838215316,Caractéristique
+Fwd IAT Total,0.16846040576751764,Caractéristique
+Flow IAT Mean,0.164745613954979,Caractéristique
+Fwd IAT Mean,0.15994134128470816,Caractéristique
+Bwd IAT Max,0.15702075216464562,Caractéristique
+Fwd Packet Length Std,0.15301199038537416,Caractéristique
+Bwd IAT Total,0.14393258453315472,Caractéristique
+Flow IAT Std,0.14153976216977027,Caractéristique
+Source Port,0.1383457661078895,Identifiant
+Bwd IAT Mean,0.13339818044917773,Caractéristique
+Fwd IAT Std,0.13184669811036054,Caractéristique
+Total Backward Packets,0.1271300967846991,Caractéristique
+Subflow Bwd Packets,0.12706306293274605,Caractéristique
+Active Mean,0.1243584438994425,Caractéristique
+Active Min,0.12301380536568907,Caractéristique
+Active Max,0.12197652116657642,Caractéristique
+Protocol,0.11435193879610073,Identifiant
+Fwd Packet Length Min,0.1135622225423234,Caractéristique
+Min Packet Length,0.11354547404536675,Caractéristique
+Bwd Packet Length Min,0.10906037886683828,Caractéristique
+Idle Max,0.10557739113794651,Caractéristique
+Bwd IAT Min,0.1046675105105257,Caractéristique
+Idle Mean,0.09938557175460527,Caractéristique
+Idle Min,0.09878816399265689,Caractéristique
+Bwd IAT Std,0.08472727462195206,Caractéristique
+Total Fwd Packets,0.08110105881767704,Caractéristique
+Subflow Fwd Packets,0.08016983606556871,Caractéristique
+Flow ID,0.07866549253223809,Identifiant
+Flow IAT Min,0.0742704239723102,Caractéristique
+Fwd IAT Min,0.06285246589171489,Caractéristique
+act_data_pkt_fwd,0.05667611050469912,Caractéristique
+min_seg_size_forward,0.04158920102800012,Caractéristique
+Down/Up Ratio,0.028534560994259772,Caractéristique
+Idle Std,0.02197999577366727,Caractéristique
+PSH Flag Count,0.021050643877118747,Caractéristique
+Active Std,0.016993206026457708,Caractéristique
+URG Flag Count,0.016389979867852622,Caractéristique
+ACK Flag Count,0.01527633246663318,Caractéristique
+FIN Flag Count,0.014613602347253174,Caractéristique
+Fwd PSH Flags,0.004713890456987668,Caractéristique
+SYN Flag Count,0.0046063471456339045,Caractéristique
+Bwd URG Flags,0.0015384540605121177,Caractéristique
+Fwd URG Flags,0.0006782058802179414,Caractéristique
+Bwd Avg Bytes/Bulk,0.0005721408748198265,Caractéristique
+Bwd Avg Bulk Rate,0.0003521920644335985,Caractéristique
+Bwd PSH Flags,0.0,Caractéristique
+ECE Flag Count,0.0,Caractéristique
+Fwd Avg Bytes/Bulk,0.0,Caractéristique
+CWE Flag Count,0.0,Caractéristique
+Bwd Avg Packets/Bulk,0.0,Caractéristique
+Fwd Avg Bulk Rate,0.0,Caractéristique
+Fwd Avg Packets/Bulk,0.0,Caractéristique
+RST Flag Count,0.0,Caractéristique

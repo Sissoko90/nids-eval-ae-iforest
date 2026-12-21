@@ -1,0 +1,16 @@
+Label,flux,pct,famille
+BENIGN,2273097,80.3004,BENIGN
+DoS Hulk,231073,8.163,DoS
+PortScan,158930,5.6144,PortScan
+DDoS,128027,4.5227,DDoS
+DoS GoldenEye,10293,0.3636,DoS
+FTP-Patator,7938,0.2804,Brute Force
+SSH-Patator,5897,0.2083,Brute Force
+DoS slowloris,5796,0.2048,DoS
+DoS Slowhttptest,5499,0.1943,DoS
+Bot,1966,0.0695,Bot
+Web Attack - Brute Force,1507,0.0532,Web Attack
+Web Attack - XSS,652,0.023,Web Attack
+Infiltration,36,0.0013,Infiltration
+Web Attack - Sql Injection,21,0.0007,Web Attack
+Heartbleed,11,0.0004,DoS

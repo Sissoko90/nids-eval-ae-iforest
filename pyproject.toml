@@ -1,0 +1,22 @@
+[project]
+name = "nids-eval-ae-iforest"
+version = "1.0.0"
+description = "Operational evaluation of an unsupervised Autoencoder + Isolation Forest intrusion detector on CICIDS2017 and CSE-CIC-IDS2018"
+requires-python = ">=3.10,<3.11"
+license = { text = "MIT" }
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+# l: usual loop variable name for a label
+ignore = ["E741"]
+
+[tool.ruff.lint.per-file-ignores]
+# every script adds src/ to the path before importing common
+"src/*.py" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

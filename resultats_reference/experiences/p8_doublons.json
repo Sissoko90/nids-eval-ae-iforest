@@ -1,0 +1,160 @@
+{
+  "flux_avant": 2827761,
+  "doublons": 330766,
+  "part_doublons": 0.117,
+  "prevalence_avant": 0.1968,
+  "prevalence_apres": 0.1704,
+  "vecteurs_en_conflit_binaire": {
+    "vecteurs": 718,
+    "flux": 6790
+  },
+  "flux_en_conflit_etiquette_fine": 6790,
+  "par_famille": [
+    {
+      "famille": "Bénin",
+      "flux": 2271205,
+      "doublons": 199803,
+      "part_doublons": 0.088
+    },
+    {
+      "famille": "PortScan",
+      "flux": 158804,
+      "doublons": 68110,
+      "part_doublons": 0.4289
+    },
+    {
+      "famille": "DoS",
+      "flux": 251712,
+      "doublons": 58115,
+      "part_doublons": 0.2309
+    },
+    {
+      "famille": "Force brute",
+      "flux": 13832,
+      "doublons": 4682,
+      "part_doublons": 0.3385
+    },
+    {
+      "famille": "Attaque Web",
+      "flux": 2180,
+      "doublons": 37,
+      "part_doublons": 0.017
+    },
+    {
+      "famille": "DDoS",
+      "flux": 128025,
+      "doublons": 11,
+      "part_doublons": 0.0001
+    },
+    {
+      "famille": "Bot",
+      "flux": 1956,
+      "doublons": 8,
+      "part_doublons": 0.0041
+    },
+    {
+      "famille": "Heartbleed",
+      "flux": 11,
+      "doublons": 0,
+      "part_doublons": 0.0
+    },
+    {
+      "famille": "Infiltration",
+      "flux": 36,
+      "doublons": 0,
+      "part_doublons": 0.0
+    }
+  ],
+  "par_etiquette": [
+    {
+      "label": "BENIGN",
+      "flux": 2271205,
+      "doublons": 199803,
+      "part_doublons": 0.088
+    },
+    {
+      "label": "PortScan",
+      "flux": 158804,
+      "doublons": 68110,
+      "part_doublons": 0.4289
+    },
+    {
+      "label": "DoS Hulk",
+      "flux": 230124,
+      "doublons": 57398,
+      "part_doublons": 0.2494
+    },
+    {
+      "label": "SSH-Patator",
+      "flux": 5897,
+      "doublons": 2678,
+      "part_doublons": 0.4541
+    },
+    {
+      "label": "FTP-Patator",
+      "flux": 7935,
+      "doublons": 2004,
+      "part_doublons": 0.2526
+    },
+    {
+      "label": "DoS slowloris",
+      "flux": 5796,
+      "doublons": 426,
+      "part_doublons": 0.0735
+    },
+    {
+      "label": "DoS Slowhttptest",
+      "flux": 5499,
+      "doublons": 273,
+      "part_doublons": 0.0496
+    },
+    {
+      "label": "Web Attack - Brute Force",
+      "flux": 1507,
+      "doublons": 37,
+      "part_doublons": 0.0246
+    },
+    {
+      "label": "DoS GoldenEye",
+      "flux": 10293,
+      "doublons": 18,
+      "part_doublons": 0.0017
+    },
+    {
+      "label": "DDoS",
+      "flux": 128025,
+      "doublons": 11,
+      "part_doublons": 0.0001
+    },
+    {
+      "label": "Bot",
+      "flux": 1956,
+      "doublons": 8,
+      "part_doublons": 0.0041
+    },
+    {
+      "label": "Heartbleed",
+      "flux": 11,
+      "doublons": 0,
+      "part_doublons": 0.0
+    },
+    {
+      "label": "Infiltration",
+      "flux": 36,
+      "doublons": 0,
+      "part_doublons": 0.0
+    },
+    {
+      "label": "Web Attack - Sql Injection",
+      "flux": 21,
+      "doublons": 0,
+      "part_doublons": 0.0
+    },
+    {
+      "label": "Web Attack - XSS",
+      "flux": 652,
+      "doublons": 0,
+      "part_doublons": 0.0
+    }
+  ]
+}

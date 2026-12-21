@@ -1,0 +1,1068 @@
+{
+  "marge_equivalence": 0.02,
+  "pr_auc_par_graine": {
+    "IF origine": [
+      0.7057232604141168,
+      0.6952038236833794,
+      0.7091183307698911,
+      0.7033755720549976,
+      0.6988293558318808,
+      0.7051437059737874,
+      0.6914060395944496,
+      0.7069818193389269,
+      0.7073773707384307,
+      0.6930117964019706
+    ],
+    "IF ACP(32)": [
+      0.7286621001043184,
+      0.741615790853837,
+      0.7270085653858827,
+      0.7450648361531744,
+      0.7447155337464723,
+      0.7412563129629807,
+      0.7240960981549456,
+      0.7344257996230678,
+      0.7587683385894356,
+      0.7491694003803292
+    ],
+    "IF latent AE(32)": [
+      0.682915920969841,
+      0.6670211125898834,
+      0.7272225593048338,
+      0.6587254190872325,
+      0.7097800965108794,
+      0.7292058226694669,
+      0.6539941447825729,
+      0.6631346951782584,
+      0.6718620724638521,
+      0.669093214498569
+    ],
+    "AE reconstruction": [
+      0.7384007293264242,
+      0.7300572597178634,
+      0.6487054843125356,
+      0.7125523302622134,
+      0.7408513401751001,
+      0.7416900770595571,
+      0.7003178499854344,
+      0.7468646502509633,
+      0.7448128951436382,
+      0.7180435623592756
+    ],
+    "ACP reconstruction(32)": [
+      0.6835117063519274,
+      0.6828987236324763,
+      0.6833133036749873,
+      0.6834370149552604,
+      0.6846712717536941,
+      0.6832216762843895,
+      0.6837205966329387,
+      0.6836071073752973,
+      0.6849331389619828,
+      0.6846130235950478
+    ],
+    "IF latent AE profond": [
+      0.7447638804685441,
+      0.7218513936078563,
+      0.6967472227042952,
+      0.651726406385391,
+      0.6578830768127519,
+      0.759433502793763,
+      0.6789360148733435,
+      0.7255298263219436,
+      0.742599914869895,
+      0.6979098260330557
+    ],
+    "AE profond reconstruction": [
+      0.7107293203307907,
+      0.7309817420134956,
+      0.6892781303595112,
+      0.7449519661750709,
+      0.7589850776882594,
+      0.7399678532446009,
+      0.7023413580139831,
+      0.718863872956735,
+      0.6790125148864378,
+      0.7020103155928757
+    ]
+  },
+  "tost": [
+    {
+      "a": "IF origine",
+      "b": "IF ACP(32)",
+      "delta_moyen": -0.0379,
+      "ic90": [
+        -0.0452,
+        -0.0306
+      ],
+      "ic95": [
+        -0.0469,
+        -0.0288
+      ],
+      "p_tost": 0.999235075205051,
+      "equivalent": false
+    },
+    {
+      "a": "IF origine",
+      "b": "IF latent AE(32)",
+      "delta_moyen": 0.0183,
+      "ic90": [
+        0.0032,
+        0.0335
+      ],
+      "ic95": [
+        -0.0004,
+        0.037
+      ],
+      "p_tost": 0.42170750497371,
+      "equivalent": false
+    },
+    {
+      "a": "IF origine",
+      "b": "AE reconstruction",
+      "delta_moyen": -0.0206,
+      "ic90": [
+        -0.0385,
+        -0.0027
+      ],
+      "ic95": [
+        -0.0427,
+        0.0015
+      ],
+      "p_tost": 0.5243425831772346,
+      "equivalent": false
+    },
+    {
+      "a": "IF origine",
+      "b": "ACP reconstruction(32)",
+      "delta_moyen": 0.0178,
+      "ic90": [
+        0.014,
+        0.0216
+      ],
+      "ic95": [
+        0.0131,
+        0.0225
+      ],
+      "p_tost": 0.16215967863913924,
+      "equivalent": false
+    },
+    {
+      "a": "IF origine",
+      "b": "IF latent AE profond",
+      "delta_moyen": -0.0061,
+      "ic90": [
+        -0.0264,
+        0.0142
+      ],
+      "ic95": [
+        -0.0312,
+        0.019
+      ],
+      "p_tost": 0.12114790170554703,
+      "equivalent": false
+    },
+    {
+      "a": "IF origine",
+      "b": "AE profond reconstruction",
+      "delta_moyen": -0.0161,
+      "ic90": [
+        -0.032,
+        -0.0001
+      ],
+      "ic95": [
+        -0.0358,
+        0.0036
+      ],
+      "p_tost": 0.3321084048564935,
+      "equivalent": false
+    },
+    {
+      "a": "IF ACP(32)",
+      "b": "IF latent AE(32)",
+      "delta_moyen": 0.0562,
+      "ic90": [
+        0.038,
+        0.0744
+      ],
+      "ic95": [
+        0.0337,
+        0.0786
+      ],
+      "p_tost": 0.9973158875548895,
+      "equivalent": false
+    },
+    {
+      "a": "IF ACP(32)",
+      "b": "AE reconstruction",
+      "delta_moyen": 0.0172,
+      "ic90": [
+        0.0019,
+        0.0326
+      ],
+      "ic95": [
+        -0.0017,
+        0.0362
+      ],
+      "p_tost": 0.37528165286960835,
+      "equivalent": false
+    },
+    {
+      "a": "IF ACP(32)",
+      "b": "ACP reconstruction(32)",
+      "delta_moyen": 0.0557,
+      "ic90": [
+        0.0496,
+        0.0618
+      ],
+      "ic95": [
+        0.0482,
+        0.0632
+      ],
+      "p_tost": 0.9999990305623527,
+      "equivalent": false
+    },
+    {
+      "a": "IF ACP(32)",
+      "b": "IF latent AE profond",
+      "delta_moyen": 0.0317,
+      "ic90": [
+        0.0096,
+        0.0538
+      ],
+      "ic95": [
+        0.0045,
+        0.059
+      ],
+      "p_tost": 0.8222014076211825,
+      "equivalent": false
+    },
+    {
+      "a": "IF ACP(32)",
+      "b": "AE profond reconstruction",
+      "delta_moyen": 0.0218,
+      "ic90": [
+        0.006,
+        0.0375
+      ],
+      "ic95": [
+        0.0024,
+        0.0412
+      ],
+      "p_tost": 0.5792445777133357,
+      "equivalent": false
+    },
+    {
+      "a": "IF latent AE(32)",
+      "b": "AE reconstruction",
+      "delta_moyen": -0.0389,
+      "ic90": [
+        -0.0655,
+        -0.0123
+      ],
+      "ic95": [
+        -0.0718,
+        -0.0061
+      ],
+      "p_tost": 0.8878322091699624,
+      "equivalent": false
+    },
+    {
+      "a": "IF latent AE(32)",
+      "b": "ACP reconstruction(32)",
+      "delta_moyen": -0.0005,
+      "ic90": [
+        -0.0169,
+        0.016
+      ],
+      "ic95": [
+        -0.0208,
+        0.0198
+      ],
+      "p_tost": 0.028904866207431566,
+      "equivalent": true
+    },
+    {
+      "a": "IF latent AE(32)",
+      "b": "IF latent AE profond",
+      "delta_moyen": -0.0244,
+      "ic90": [
+        -0.0487,
+        -0.0002
+      ],
+      "ic95": [
+        -0.0544,
+        0.0055
+      ],
+      "p_tost": 0.6274914190216845,
+      "equivalent": false
+    },
+    {
+      "a": "IF latent AE(32)",
+      "b": "AE profond reconstruction",
+      "delta_moyen": -0.0344,
+      "ic90": [
+        -0.0547,
+        -0.0141
+      ],
+      "ic95": [
+        -0.0594,
+        -0.0094
+      ],
+      "p_tost": 0.8876207066139574,
+      "equivalent": false
+    },
+    {
+      "a": "AE reconstruction",
+      "b": "ACP reconstruction(32)",
+      "delta_moyen": 0.0384,
+      "ic90": [
+        0.0211,
+        0.0558
+      ],
+      "ic95": [
+        0.017,
+        0.0598
+      ],
+      "p_tost": 0.9583733836085538,
+      "equivalent": false
+    },
+    {
+      "a": "AE reconstruction",
+      "b": "IF latent AE profond",
+      "delta_moyen": 0.0145,
+      "ic90": [
+        -0.0071,
+        0.0361
+      ],
+      "ic95": [
+        -0.0122,
+        0.0412
+      ],
+      "p_tost": 0.32589425468263056,
+      "equivalent": false
+    },
+    {
+      "a": "AE reconstruction",
+      "b": "AE profond reconstruction",
+      "delta_moyen": 0.0045,
+      "ic90": [
+        -0.0138,
+        0.0228
+      ],
+      "ic95": [
+        -0.0181,
+        0.0271
+      ],
+      "p_tost": 0.07762508254236072,
+      "equivalent": false
+    },
+    {
+      "a": "ACP reconstruction(32)",
+      "b": "IF latent AE profond",
+      "delta_moyen": -0.0239,
+      "ic90": [
+        -0.0456,
+        -0.0023
+      ],
+      "ic95": [
+        -0.0506,
+        0.0027
+      ],
+      "p_tost": 0.6271213897770427,
+      "equivalent": false
+    },
+    {
+      "a": "ACP reconstruction(32)",
+      "b": "AE profond reconstruction",
+      "delta_moyen": -0.0339,
+      "ic90": [
+        -0.0489,
+        -0.0189
+      ],
+      "ic95": [
+        -0.0524,
+        -0.0154
+      ],
+      "p_tost": 0.9382782196090594,
+      "equivalent": false
+    },
+    {
+      "a": "IF latent AE profond",
+      "b": "AE profond reconstruction",
+      "delta_moyen": -0.01,
+      "ic90": [
+        -0.0401,
+        0.0201
+      ],
+      "ic95": [
+        -0.0471,
+        0.0272
+      ],
+      "p_tost": 0.2782117497086358,
+      "equivalent": false
+    }
+  ],
+  "bootstrap": {
+    "10min": {
+      "n_blocs": 200,
+      "B": 1000,
+      "ic95_pr_auc": {
+        "IF origine": [
+          0.5079,
+          0.8167
+        ],
+        "IF ACP(32)": [
+          0.5084,
+          0.8604
+        ],
+        "IF latent AE(32)": [
+          0.4704,
+          0.8024
+        ],
+        "AE reconstruction": [
+          0.4765,
+          0.8477
+        ],
+        "ACP reconstruction(32)": [
+          0.4345,
+          0.7918
+        ],
+        "IF latent AE profond": [
+          0.4665,
+          0.8381
+        ],
+        "AE profond reconstruction": [
+          0.4713,
+          0.8445
+        ]
+      },
+      "ic95_differences": [
+        {
+          "a": "IF origine",
+          "b": "IF ACP(32)",
+          "delta_point": -0.0379,
+          "ic95": [
+            -0.0568,
+            0.0109
+          ],
+          "ic90": [
+            -0.0549,
+            0.0062
+          ],
+          "part_replications_a_sup_b": 0.072
+        },
+        {
+          "a": "IF origine",
+          "b": "IF latent AE(32)",
+          "delta_point": 0.0183,
+          "ic95": [
+            -0.0368,
+            0.0706
+          ],
+          "ic90": [
+            -0.0167,
+            0.0585
+          ],
+          "part_replications_a_sup_b": 0.852
+        },
+        {
+          "a": "IF origine",
+          "b": "AE reconstruction",
+          "delta_point": -0.0206,
+          "ic95": [
+            -0.0754,
+            0.0649
+          ],
+          "ic90": [
+            -0.0627,
+            0.0519
+          ],
+          "part_replications_a_sup_b": 0.313
+        },
+        {
+          "a": "IF origine",
+          "b": "ACP reconstruction(32)",
+          "delta_point": 0.0178,
+          "ic95": [
+            -0.0296,
+            0.1125
+          ],
+          "ic90": [
+            -0.0224,
+            0.093
+          ],
+          "part_replications_a_sup_b": 0.763
+        },
+        {
+          "a": "IF origine",
+          "b": "IF latent AE profond",
+          "delta_point": -0.0061,
+          "ic95": [
+            -0.0464,
+            0.0533
+          ],
+          "ic90": [
+            -0.0362,
+            0.0401
+          ],
+          "part_replications_a_sup_b": 0.381
+        },
+        {
+          "a": "IF origine",
+          "b": "AE profond reconstruction",
+          "delta_point": -0.0161,
+          "ic95": [
+            -0.0592,
+            0.0625
+          ],
+          "ic90": [
+            -0.0517,
+            0.0498
+          ],
+          "part_replications_a_sup_b": 0.339
+        },
+        {
+          "a": "IF ACP(32)",
+          "b": "IF latent AE(32)",
+          "delta_point": 0.0562,
+          "ic95": [
+            -0.0122,
+            0.0977
+          ],
+          "ic90": [
+            0.0013,
+            0.0901
+          ],
+          "part_replications_a_sup_b": 0.955
+        },
+        {
+          "a": "IF ACP(32)",
+          "b": "AE reconstruction",
+          "delta_point": 0.0172,
+          "ic95": [
+            -0.0441,
+            0.0814
+          ],
+          "ic90": [
+            -0.0321,
+            0.0713
+          ],
+          "part_replications_a_sup_b": 0.746
+        },
+        {
+          "a": "IF ACP(32)",
+          "b": "ACP reconstruction(32)",
+          "delta_point": 0.0557,
+          "ic95": [
+            -0.0061,
+            0.1465
+          ],
+          "ic90": [
+            0.0042,
+            0.1264
+          ],
+          "part_replications_a_sup_b": 0.961
+        },
+        {
+          "a": "IF ACP(32)",
+          "b": "IF latent AE profond",
+          "delta_point": 0.0317,
+          "ic95": [
+            -0.0209,
+            0.0577
+          ],
+          "ic90": [
+            -0.002,
+            0.0529
+          ],
+          "part_replications_a_sup_b": 0.944
+        },
+        {
+          "a": "IF ACP(32)",
+          "b": "AE profond reconstruction",
+          "delta_point": 0.0218,
+          "ic95": [
+            -0.0289,
+            0.079
+          ],
+          "ic90": [
+            -0.0194,
+            0.0694
+          ],
+          "part_replications_a_sup_b": 0.817
+        },
+        {
+          "a": "IF latent AE(32)",
+          "b": "AE reconstruction",
+          "delta_point": -0.0389,
+          "ic95": [
+            -0.0889,
+            0.0462
+          ],
+          "ic90": [
+            -0.0784,
+            0.0272
+          ],
+          "part_replications_a_sup_b": 0.147
+        },
+        {
+          "a": "IF latent AE(32)",
+          "b": "ACP reconstruction(32)",
+          "delta_point": -0.0005,
+          "ic95": [
+            -0.0556,
+            0.1212
+          ],
+          "ic90": [
+            -0.0475,
+            0.0933
+          ],
+          "part_replications_a_sup_b": 0.512
+        },
+        {
+          "a": "IF latent AE(32)",
+          "b": "IF latent AE profond",
+          "delta_point": -0.0244,
+          "ic95": [
+            -0.0546,
+            0.011
+          ],
+          "ic90": [
+            -0.0494,
+            0.0066
+          ],
+          "part_replications_a_sup_b": 0.109
+        },
+        {
+          "a": "IF latent AE(32)",
+          "b": "AE profond reconstruction",
+          "delta_point": -0.0344,
+          "ic95": [
+            -0.0868,
+            0.0559
+          ],
+          "ic90": [
+            -0.0782,
+            0.0383
+          ],
+          "part_replications_a_sup_b": 0.18
+        },
+        {
+          "a": "AE reconstruction",
+          "b": "ACP reconstruction(32)",
+          "delta_point": 0.0384,
+          "ic95": [
+            -0.0456,
+            0.1636
+          ],
+          "ic90": [
+            -0.0293,
+            0.1219
+          ],
+          "part_replications_a_sup_b": 0.822
+        },
+        {
+          "a": "AE reconstruction",
+          "b": "IF latent AE profond",
+          "delta_point": 0.0145,
+          "ic95": [
+            -0.0643,
+            0.0742
+          ],
+          "ic90": [
+            -0.0487,
+            0.0591
+          ],
+          "part_replications_a_sup_b": 0.671
+        },
+        {
+          "a": "AE reconstruction",
+          "b": "AE profond reconstruction",
+          "delta_point": 0.0045,
+          "ic95": [
+            -0.0178,
+            0.0366
+          ],
+          "ic90": [
+            -0.013,
+            0.0258
+          ],
+          "part_replications_a_sup_b": 0.664
+        },
+        {
+          "a": "ACP reconstruction(32)",
+          "b": "IF latent AE profond",
+          "delta_point": -0.0239,
+          "ic95": [
+            -0.1436,
+            0.0435
+          ],
+          "ic90": [
+            -0.1194,
+            0.0331
+          ],
+          "part_replications_a_sup_b": 0.273
+        },
+        {
+          "a": "ACP reconstruction(32)",
+          "b": "AE profond reconstruction",
+          "delta_point": -0.0339,
+          "ic95": [
+            -0.1427,
+            0.0404
+          ],
+          "ic90": [
+            -0.1135,
+            0.0295
+          ],
+          "part_replications_a_sup_b": 0.189
+        },
+        {
+          "a": "IF latent AE profond",
+          "b": "AE profond reconstruction",
+          "delta_point": -0.01,
+          "ic95": [
+            -0.0638,
+            0.0742
+          ],
+          "ic90": [
+            -0.0553,
+            0.0588
+          ],
+          "part_replications_a_sup_b": 0.365
+        }
+      ]
+    },
+    "60min": {
+      "n_blocs": 37,
+      "B": 500,
+      "ic95_pr_auc": {
+        "IF origine": [
+          0.3679,
+          0.8679
+        ],
+        "IF ACP(32)": [
+          0.4112,
+          0.897
+        ],
+        "IF latent AE(32)": [
+          0.4489,
+          0.8453
+        ],
+        "AE reconstruction": [
+          0.4562,
+          0.8975
+        ],
+        "ACP reconstruction(32)": [
+          0.289,
+          0.7985
+        ],
+        "IF latent AE profond": [
+          0.4488,
+          0.8748
+        ],
+        "AE profond reconstruction": [
+          0.428,
+          0.8958
+        ]
+      },
+      "ic95_differences": [
+        {
+          "a": "IF origine",
+          "b": "IF ACP(32)",
+          "delta_point": -0.0379,
+          "ic95": [
+            -0.0635,
+            0.0179
+          ],
+          "ic90": [
+            -0.0572,
+            0.0098
+          ],
+          "part_replications_a_sup_b": 0.064
+        },
+        {
+          "a": "IF origine",
+          "b": "IF latent AE(32)",
+          "delta_point": 0.0183,
+          "ic95": [
+            -0.0862,
+            0.084
+          ],
+          "ic90": [
+            -0.0371,
+            0.067
+          ],
+          "part_replications_a_sup_b": 0.844
+        },
+        {
+          "a": "IF origine",
+          "b": "AE reconstruction",
+          "delta_point": -0.0206,
+          "ic95": [
+            -0.1451,
+            0.0835
+          ],
+          "ic90": [
+            -0.0816,
+            0.0692
+          ],
+          "part_replications_a_sup_b": 0.306
+        },
+        {
+          "a": "IF origine",
+          "b": "ACP reconstruction(32)",
+          "delta_point": 0.0178,
+          "ic95": [
+            -0.046,
+            0.1799
+          ],
+          "ic90": [
+            -0.0419,
+            0.1639
+          ],
+          "part_replications_a_sup_b": 0.742
+        },
+        {
+          "a": "IF origine",
+          "b": "IF latent AE profond",
+          "delta_point": -0.0061,
+          "ic95": [
+            -0.0981,
+            0.0452
+          ],
+          "ic90": [
+            -0.065,
+            0.0329
+          ],
+          "part_replications_a_sup_b": 0.396
+        },
+        {
+          "a": "IF origine",
+          "b": "AE profond reconstruction",
+          "delta_point": -0.0161,
+          "ic95": [
+            -0.0996,
+            0.0734
+          ],
+          "ic90": [
+            -0.0682,
+            0.0633
+          ],
+          "part_replications_a_sup_b": 0.338
+        },
+        {
+          "a": "IF ACP(32)",
+          "b": "IF latent AE(32)",
+          "delta_point": 0.0562,
+          "ic95": [
+            -0.0609,
+            0.1103
+          ],
+          "ic90": [
+            -0.0097,
+            0.0982
+          ],
+          "part_replications_a_sup_b": 0.93
+        },
+        {
+          "a": "IF ACP(32)",
+          "b": "AE reconstruction",
+          "delta_point": 0.0172,
+          "ic95": [
+            -0.1288,
+            0.119
+          ],
+          "ic90": [
+            -0.0588,
+            0.103
+          ],
+          "part_replications_a_sup_b": 0.62
+        },
+        {
+          "a": "IF ACP(32)",
+          "b": "ACP reconstruction(32)",
+          "delta_point": 0.0557,
+          "ic95": [
+            -0.0283,
+            0.2045
+          ],
+          "ic90": [
+            -0.019,
+            0.185
+          ],
+          "part_replications_a_sup_b": 0.884
+        },
+        {
+          "a": "IF ACP(32)",
+          "b": "IF latent AE profond",
+          "delta_point": 0.0317,
+          "ic95": [
+            -0.0513,
+            0.0561
+          ],
+          "ic90": [
+            -0.0278,
+            0.0503
+          ],
+          "part_replications_a_sup_b": 0.892
+        },
+        {
+          "a": "IF ACP(32)",
+          "b": "AE profond reconstruction",
+          "delta_point": 0.0218,
+          "ic95": [
+            -0.082,
+            0.113
+          ],
+          "ic90": [
+            -0.0518,
+            0.0948
+          ],
+          "part_replications_a_sup_b": 0.656
+        },
+        {
+          "a": "IF latent AE(32)",
+          "b": "AE reconstruction",
+          "delta_point": -0.0389,
+          "ic95": [
+            -0.109,
+            0.0584
+          ],
+          "ic90": [
+            -0.099,
+            0.0435
+          ],
+          "part_replications_a_sup_b": 0.16
+        },
+        {
+          "a": "IF latent AE(32)",
+          "b": "ACP reconstruction(32)",
+          "delta_point": -0.0005,
+          "ic95": [
+            -0.071,
+            0.1924
+          ],
+          "ic90": [
+            -0.0612,
+            0.1657
+          ],
+          "part_replications_a_sup_b": 0.548
+        },
+        {
+          "a": "IF latent AE(32)",
+          "b": "IF latent AE profond",
+          "delta_point": -0.0244,
+          "ic95": [
+            -0.0803,
+            0.0182
+          ],
+          "ic90": [
+            -0.071,
+            0.01
+          ],
+          "part_replications_a_sup_b": 0.1
+        },
+        {
+          "a": "IF latent AE(32)",
+          "b": "AE profond reconstruction",
+          "delta_point": -0.0344,
+          "ic95": [
+            -0.117,
+            0.0827
+          ],
+          "ic90": [
+            -0.0984,
+            0.0532
+          ],
+          "part_replications_a_sup_b": 0.194
+        },
+        {
+          "a": "AE reconstruction",
+          "b": "ACP reconstruction(32)",
+          "delta_point": 0.0384,
+          "ic95": [
+            -0.0719,
+            0.291
+          ],
+          "ic90": [
+            -0.0497,
+            0.2066
+          ],
+          "part_replications_a_sup_b": 0.77
+        },
+        {
+          "a": "AE reconstruction",
+          "b": "IF latent AE profond",
+          "delta_point": 0.0145,
+          "ic95": [
+            -0.1145,
+            0.0935
+          ],
+          "ic90": [
+            -0.0912,
+            0.0741
+          ],
+          "part_replications_a_sup_b": 0.626
+        },
+        {
+          "a": "AE reconstruction",
+          "b": "AE profond reconstruction",
+          "delta_point": 0.0045,
+          "ic95": [
+            -0.0205,
+            0.0439
+          ],
+          "ic90": [
+            -0.0164,
+            0.0266
+          ],
+          "part_replications_a_sup_b": 0.632
+        },
+        {
+          "a": "ACP reconstruction(32)",
+          "b": "IF latent AE profond",
+          "delta_point": -0.0239,
+          "ic95": [
+            -0.2049,
+            0.0628
+          ],
+          "ic90": [
+            -0.1897,
+            0.0506
+          ],
+          "part_replications_a_sup_b": 0.28
+        },
+        {
+          "a": "ACP reconstruction(32)",
+          "b": "AE profond reconstruction",
+          "delta_point": -0.0339,
+          "ic95": [
+            -0.2729,
+            0.0725
+          ],
+          "ic90": [
+            -0.1972,
+            0.05
+          ],
+          "part_replications_a_sup_b": 0.244
+        },
+        {
+          "a": "IF latent AE profond",
+          "b": "AE profond reconstruction",
+          "delta_point": -0.01,
+          "ic95": [
+            -0.0961,
+            0.1167
+          ],
+          "ic90": [
+            -0.0706,
+            0.1007
+          ],
+          "part_replications_a_sup_b": 0.376
+        }
+      ]
+    }
+  }
+}

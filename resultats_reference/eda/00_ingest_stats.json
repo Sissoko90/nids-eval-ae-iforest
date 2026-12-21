@@ -1,0 +1,120 @@
+{
+  "files": {
+    "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv": {
+      "rows_fichier": 225745,
+      "lignes_vides_supprimees": 0,
+      "rows": 225745,
+      "size_mb": 96.1,
+      "labels": {
+        "DDoS": 128027,
+        "BENIGN": 97718
+      },
+      "timestamps_non_parses": 0,
+      "ts_min": "2017-07-07 15:30:00",
+      "ts_max": "2017-07-07 17:02:00"
+    },
+    "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": {
+      "rows_fichier": 286467,
+      "lignes_vides_supprimees": 0,
+      "rows": 286467,
+      "size_mb": 101.9,
+      "labels": {
+        "PortScan": 158930,
+        "BENIGN": 127537
+      },
+      "timestamps_non_parses": 0,
+      "ts_min": "2017-07-07 13:00:00",
+      "ts_max": "2017-07-07 15:29:00"
+    },
+    "Friday-WorkingHours-Morning.pcap_ISCX.csv": {
+      "rows_fichier": 191033,
+      "lignes_vides_supprimees": 0,
+      "rows": 191033,
+      "size_mb": 75.4,
+      "labels": {
+        "BENIGN": 189067,
+        "Bot": 1966
+      },
+      "timestamps_non_parses": 0,
+      "ts_min": "2017-07-07 08:59:00",
+      "ts_max": "2017-07-07 12:59:00"
+    },
+    "Monday-WorkingHours.pcap_ISCX.csv": {
+      "rows_fichier": 529918,
+      "lignes_vides_supprimees": 0,
+      "rows": 529918,
+      "size_mb": 268.6,
+      "labels": {
+        "BENIGN": 529918
+      },
+      "timestamps_non_parses": 0,
+      "ts_min": "2017-07-03 08:55:58",
+      "ts_max": "2017-07-03 17:01:34"
+    },
+    "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": {
+      "rows_fichier": 288602,
+      "lignes_vides_supprimees": 0,
+      "rows": 288602,
+      "size_mb": 108.7,
+      "labels": {
+        "BENIGN": 288566,
+        "Infiltration": 36
+      },
+      "timestamps_non_parses": 0,
+      "ts_min": "2017-07-06 13:00:00",
+      "ts_max": "2017-07-06 17:04:00"
+    },
+    "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": {
+      "rows_fichier": 458968,
+      "lignes_vides_supprimees": 288602,
+      "rows": 170366,
+      "size_mb": 92.0,
+      "labels": {
+        "BENIGN": 168186,
+        "Web Attack - Brute Force": 1507,
+        "Web Attack - XSS": 652,
+        "Web Attack - Sql Injection": 21
+      },
+      "timestamps_non_parses": 288602,
+      "ts_min": "2017-07-06 08:59:00",
+      "ts_max": "2017-07-06 12:59:00"
+    },
+    "Tuesday-WorkingHours.pcap_ISCX.csv": {
+      "rows_fichier": 445909,
+      "lignes_vides_supprimees": 0,
+      "rows": 445909,
+      "size_mb": 174.7,
+      "labels": {
+        "BENIGN": 432074,
+        "FTP-Patator": 7938,
+        "SSH-Patator": 5897
+      },
+      "timestamps_non_parses": 0,
+      "ts_min": "2017-07-04 08:53:00",
+      "ts_max": "2017-07-04 17:00:00"
+    },
+    "Wednesday-workingHours.pcap_ISCX.csv": {
+      "rows_fichier": 692703,
+      "lignes_vides_supprimees": 0,
+      "rows": 692703,
+      "size_mb": 285.6,
+      "labels": {
+        "DoS Hulk": 231073,
+        "BENIGN": 440031,
+        "DoS slowloris": 5796,
+        "DoS Slowhttptest": 5499,
+        "DoS GoldenEye": 10293,
+        "Heartbleed": 11
+      },
+      "timestamps_non_parses": 0,
+      "ts_min": "2017-07-05 08:42:00",
+      "ts_max": "2017-07-05 17:10:00"
+    }
+  },
+  "chunk_size": 200000,
+  "total_rows": 2830743,
+  "n_columns": 87,
+  "parquet_mb": 259.6,
+  "raw_mb": 1203.1,
+  "memory_mb": 1099.8
+}

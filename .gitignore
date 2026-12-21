@@ -1,0 +1,14 @@
+# Data (public, to download: see data/README.md) and recomputed outputs
+data/*
+!data/README.md
+models/
+reports/
+*.npz
+*.parquet
+# Environment
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+.ruff_cache/
