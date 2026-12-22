@@ -48,6 +48,7 @@ else echo "! data/cicids2017_corrige/ missing: corrected CICIDS2017 skipped (see
 step $R/p13_soc.json                     src/25_agregation_soc.py
 if [ -f data/cicids2017_corrige/monday.csv ]; then
   step $R/p16_operationnel_corrige.json  src/27_operationnel_corrige.py
+  step $R/p17_familles_corrige.json     src/28_balayages_corrige.py
 fi
 if [ -f data/csecicids2018_corrige/CSECICIDS2018_improved.zip ]; then
   step $R/p14_cse2018.json               src/26_csecicids2018.py
